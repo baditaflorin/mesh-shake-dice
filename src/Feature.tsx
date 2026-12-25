@@ -24,6 +24,9 @@ type Roll = {
   round: number;
 };
 
+/** Movement (m/s² without gravity) from which the page says that it feels the phone move. */
+const SHAKING = 4;
+
 const SHAPES: Shape[] = ["d6", "d20", "3d6"];
 
 function rollFor(shape: Shape, seed: number, round: number): number[] {
@@ -130,8 +133,10 @@ function Body({ room, config }: { room: YRoom; config: MeshConfig }) {
       <header className="dice-header">
         <h1>shake dice</h1>
         <p className="dice-status">
-          round {(stateMap.get("round") as number) ?? 0} · {fair.contributors} salt(s)
-          {!canRoll ? " · waiting for peers" : ""}
+          round {(stateMap.get("round") as number) ?? 0} ·{" "}
+          {canRoll
+            ? `random numbers from ${fair.contributors} ${fair.contributors === 1 ? "phone" : "phones"}`
+            : "waiting for a random number from every phone"}
         </p>
       </header>
 
@@ -162,8 +167,8 @@ function Body({ room, config }: { room: YRoom; config: MeshConfig }) {
           return (
             <div className="dice-shake-area">
               <ArmSync armed={armed} onArmed={setShakeArmed} />
-              <div className="dice-mag" aria-hidden="true">
-                magnitude {shakeState.magnitude.toFixed(1)}
+              <div className="dice-mag">
+                {shakeState.magnitude > SHAKING ? "shaking…" : "shake the phone, or tap ROLL"}
               </div>
               <button
                 type="button"
@@ -171,7 +176,7 @@ function Body({ room, config }: { room: YRoom; config: MeshConfig }) {
                 aria-label="ROLL"
                 onClick={triggerRoll}
                 disabled={!canRoll}
-                title={canRoll ? undefined : "waiting for every peer's salt"}
+                title={canRoll ? undefined : "waiting for a random number from every phone"}
               >
                 ROLL
               </button>
@@ -192,7 +197,7 @@ function Body({ room, config }: { room: YRoom; config: MeshConfig }) {
             </div>
           </>
         ) : (
-          <div className="dice-empty">no rolls yet — tap ROLL</div>
+          <div className="dice-empty">no rolls yet</div>
         )}
       </div>
 

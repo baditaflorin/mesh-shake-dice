@@ -99,7 +99,7 @@ test("SHAKE on A → both peers see the same roll values", async ({ browser, bas
 /**
  * Fairness: the seed must mix BOTH peers' salts, so neither peer can roll a
  * result derived only from its own randomness. We assert the status line shows
- * 2 salt contributors before a roll is allowed to determine the outcome.
+ * numbers from 2 phones before a roll is allowed to determine the outcome.
  */
 test("roll outcome is jointly seeded — 2 salt contributors", async ({ browser, baseURL }) => {
   const { a, b, cleanup } = await openTwoPeers(browser, baseURL ?? "", { storagePrefix });
@@ -121,7 +121,7 @@ test("roll outcome is jointly seeded — 2 salt contributors", async ({ browser,
           timeout: 5000,
         },
       )
-      .toContain("2 salt");
+      .toContain("from 2 phones");
     await expect
       .poll(
         async () =>
@@ -135,7 +135,7 @@ test("roll outcome is jointly seeded — 2 salt contributors", async ({ browser,
           timeout: 5000,
         },
       )
-      .toContain("2 salt");
+      .toContain("from 2 phones");
 
     // Now a roll fires and both agree.
     await a.getByRole("button", { name: "tap to enable shake", exact: true }).click();
