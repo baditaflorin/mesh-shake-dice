@@ -51,7 +51,7 @@ body,
 }
 
 .dice-screen {
-  padding: 5rem 1rem 2rem;
+  padding: 5rem 1rem 3.5rem;
   max-width: 36rem;
   margin: 0 auto;
   display: flex;
@@ -187,4 +187,16 @@ body,
   border-radius: 0.5rem;
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* The page grows with its content, so the line with "source" comes after the
+ * last thing on it and not across the middle of a long list. */
+.mesh-shell-theme,
+.mesh-app-root,
+.mesh-app-content {
+  height: auto;
+}
+.mesh-app-root {
+  min-height: 100vh;
+  min-height: 100dvh;
 }
